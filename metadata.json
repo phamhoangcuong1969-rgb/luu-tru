@@ -1,0 +1,6 @@
+{
+  "name": "KHTN 9 - Chân Trời Sáng Tạo Quiz",
+  "description": "Ứng dụng tạo câu hỏi trắc nghiệm tự động cho môn Khoa học tự nhiên lớp 9, bộ sách Chân trời sáng tạo, sử dụng Gemini AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
