@@ -1,8 +1,23 @@
 import { Question } from "../types";
 
+const getApiUrl = (path: string): string => {
+  if (typeof window === "undefined") return path;
+  const origin = window.location.origin;
+  // If running inside Capacitor (capacitor://localhost, http://localhost with no dev port, or file://)
+  if (
+    origin.startsWith("capacitor://") || 
+    origin.startsWith("file://") || 
+    (origin.startsWith("http://localhost") && !window.location.port)
+  ) {
+    // Connect to the deployed production backend on Cloud Run
+    return `https://ais-pre-fnydu5r5kzqsg4gkp6kz4s-847832477453.asia-southeast1.run.app${path}`;
+  }
+  return path;
+};
+
 export const generateQuizQuestions = async (topic: string): Promise<Question[]> => {
   try {
-    const response = await fetch("/api/generate-quiz", {
+    const response = await fetch(getApiUrl("/api/generate-quiz"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -22,3 +37,4 @@ export const generateQuizQuestions = async (topic: string): Promise<Question[]> 
     throw error;
   }
 };
+

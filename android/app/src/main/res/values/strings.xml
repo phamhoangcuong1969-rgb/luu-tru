@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KHTN 9 - Chân Trời Sáng Tạo Quiz</string>
+    <string name="title_activity_main">KHTN 9 - Chân Trời Sáng Tạo Quiz</string>
+    <string name="package_name">com.khtn9.chantroisangtao</string>
+    <string name="custom_url_scheme">com.khtn9.chantroisangtao</string>
+</resources>
